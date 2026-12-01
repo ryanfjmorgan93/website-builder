@@ -1,3 +1,3 @@
-# alex-forward-com
+# A Very Shaggers Christmas
 
-Forwards alexwillyougoonadatewithme.com to https://alexwillyougoonadatewithme.co.uk
+Winter Wonderland day out, Sun 20 Dec 2026. Live at https://shaggingthroughthesnow.com
