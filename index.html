@@ -267,7 +267,7 @@ footer a.u{color:var(--cream);border-bottom:1px solid rgba(244,239,226,.35)}
       </a>
     </div>
     <h1><span class="a">A Very</span><span class="b">Shaggers</span><span class="c">Christmas</span></h1>
-    <p class="sub">Five pubs, no faffing, then the Blue Gate by 4:20 just as the lights come on.</p>
+    <p class="sub">Five pubs, no faffing, then the Blue Gate by 4:30 with the lights on.</p>
   </div>
 </header>
 
@@ -281,8 +281,8 @@ footer a.u{color:var(--cream);border-bottom:1px solid rgba(244,239,226,.35)}
       </div>
       <ol class="plan" id="plan" aria-label="The plan at a glance"></ol>
       <div class="seg" role="group" aria-label="Pace">
-        <button id="t-on" aria-pressed="true">On time<small>Gate 4:20</small></button>
-        <button id="t-late" aria-pressed="false">Running late<small>Gate 4:30</small></button>
+        <button id="t-on" aria-pressed="true">On time<small>Gate 4:30</small></button>
+        <button id="t-late" aria-pressed="false">Running late<small>Gate 4:50</small></button>
       </div>
     </div>
   </div>
@@ -293,7 +293,7 @@ footer a.u{color:var(--cream);border-bottom:1px solid rgba(244,239,226,.35)}
     <section class="block" id="route">
       <div class="r-head">
         <div class="sh"><span class="sh-ic" data-icon="pint"></span><h2>The route</h2></div>
-        <p class="lede">Marylebone station to the Blue Gate, all on foot, every walk under 15 minutes. Tap a stop for the address, who's buying and directions.</p>
+        <p class="lede">Marylebone station to the Blue Gate, all on foot, no walk longer than 15 minutes. Tap a stop for the address, who's buying and directions.</p>
         <div class="row-ctl">
           <div class="seg" role="group" aria-label="Last pub">
             <button data-last="au" aria-pressed="true">The Audley</button>
@@ -308,7 +308,7 @@ footer a.u{color:var(--cream);border-bottom:1px solid rgba(244,239,226,.35)}
       </div>
       <div class="r-list">
         <div class="stops" id="stops"></div>
-        <p class="rule"><b>Running late?</b> Drop the last pub, leave the Barley Mow by 4:10 and walk 20 minutes straight to the gate for 4:30.</p>
+        <p class="rule"><b>Running late?</b> Drop the last pub, leave the Barley Mow by 4:30 and walk 20 minutes straight to the gate for 4:50. Entry shuts at 5pm and there's a bag-check queue, so 4:50 is the absolute latest.</p>
       </div>
     </section>
 
@@ -365,21 +365,21 @@ function buildPlan(last,late){
     {t:'2:15',kind:'walk',title:'Walk 8 min down the High St to James St',short:'Walk to James St'},
     {t:'2:25',kind:'pub',pub:'lf',note:'Licensed since 1777'},
     {t:'2:55',kind:'walk',title:'Walk 5 min across Oxford St to Duke St',short:'Walk to Duke St'},
-    {t:'3:00',kind:'pub',pub:'bm',note:late?'Leave by 4:10 at the latest':'The long stop. Food till 7 if anyone needs lining.'}
+    {t:'3:00',kind:'pub',pub:'bm',note:late?'Leave by 4:30 at the latest':'The long stop, 45 minutes. Food till 7 if anyone needs lining.'}
   ];
   if(late){
-    it.push({t:'4:10',kind:'walk',title:'Walk 20 min straight to the gate via Park Lane',short:'Walk to the gate'});
-    it.push({t:'4:30',kind:'gate'});
+    it.push({t:'4:30',kind:'walk',title:'Walk 20 min straight to the gate via Park Lane',short:'Walk to the gate'});
+    it.push({t:'4:50',kind:'gate'});
   }else if(last==='gr'){
-    it.push({t:'3:35',kind:'walk',title:'Walk Mount St to Shepherd Market',short:'Walk to Shepherd Market'});
-    it.push({t:'3:45',kind:'pub',pub:'gr',note:'Out by 4:05'});
-    it.push({t:'4:05',kind:'walk',title:'Walk 12 min down Hertford St to Hyde Park Corner',short:'Walk to Hyde Park Corner'});
-    it.push({t:'4:20',kind:'gate'});
+    it.push({t:'3:45',kind:'walk',title:'Walk 10 min via Mount St to Shepherd Market',short:'Walk to Shepherd Market'});
+    it.push({t:'3:55',kind:'pub',pub:'gr',note:'Out by 4:15'});
+    it.push({t:'4:15',kind:'walk',title:'Walk 12 min down Hertford St to Hyde Park Corner',short:'Walk to Hyde Park Corner'});
+    it.push({t:'4:30',kind:'gate'});
   }else{
-    it.push({t:'3:35',kind:'walk',title:'Walk 7 min down Duke St to Mount St',short:'Walk to Mount St'});
-    it.push({t:'3:45',kind:'pub',pub:'au',note:'Out by 4:05'});
-    it.push({t:'4:05',kind:'walk',title:'Walk 15 min down South Audley St and Park Lane to Hyde Park Corner',sub:'Sunset is 3:53, so the Mayfair lights are on for this bit.',short:'Walk to Hyde Park Corner'});
-    it.push({t:'4:20',kind:'gate'});
+    it.push({t:'3:45',kind:'walk',title:'Walk 7 min down Duke St to Mount St',short:'Walk to Mount St'});
+    it.push({t:'3:55',kind:'pub',pub:'au',note:'Out by 4:15'});
+    it.push({t:'4:15',kind:'walk',title:'Walk 15 min down South Audley St and Park Lane to Hyde Park Corner',sub:'Sunset is 3:53, so the Mayfair lights are on for this bit.',short:'Walk to Hyde Park Corner'});
+    it.push({t:'4:30',kind:'gate'});
   }
   let n=0;
   return it.map((x,i)=>{
