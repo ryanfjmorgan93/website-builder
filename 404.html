@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A Very Shaggers Christmas · Sun 20 Dec</title>
-<meta name="description" content="Five pubs and the West End lights from Marylebone station, then Hyde Park Winter Wonderland for the 4pm slot. Sunday 20 December 2026.">
+<meta name="description" content="Five pubs from Marylebone station to Mayfair, then Hyde Park Winter Wonderland for the 4pm slot. Sunday 20 December 2026.">
 <meta name="theme-color" content="#0b1d14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b1d14'/%3E%3Crect x='3' y='1' width='2' height='1' fill='%23f6c453'/%3E%3Crect x='2' y='2' width='4' height='2' fill='%232f8a4c'/%3E%3Crect x='1' y='4' width='6' height='2' fill='%232f8a4c'/%3E%3Crect x='3' y='6' width='2' height='1' fill='%237a4a26'/%3E%3Crect x='3' y='3' width='1' height='1' fill='%23e0393e'/%3E%3Crect x='5' y='5' width='1' height='1' fill='%23f6c453'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -267,7 +267,7 @@ footer a.u{color:var(--cream);border-bottom:1px solid rgba(244,239,226,.35)}
       </a>
     </div>
     <h1><span class="a">A Very</span><span class="b">Shaggers</span><span class="c">Christmas</span></h1>
-    <p class="sub">Five pubs, every light in the West End, then the Blue Gate by 4:20.</p>
+    <p class="sub">Five pubs, no faffing, then the Blue Gate by 4:20 just as the lights come on.</p>
   </div>
 </header>
 
@@ -276,7 +276,7 @@ footer a.u{color:var(--cream);border-bottom:1px solid rgba(244,239,226,.35)}
     <div class="live" id="live">
       <div>
         <div class="live-top"><span class="dot"></span><span id="live-label">Countdown</span><span class="clock num" id="live-clock"></span></div>
-        <div class="live-main" id="live-main">Meet 12:30, Sun 20 Dec</div>
+        <div class="live-main" id="live-main">Meet 1pm, Sun 20 Dec</div>
         <div class="live-sub" id="live-sub">The Victoria &amp; Albert, Marylebone station</div>
       </div>
       <ol class="plan" id="plan" aria-label="The plan at a glance"></ol>
@@ -293,7 +293,7 @@ footer a.u{color:var(--cream);border-bottom:1px solid rgba(244,239,226,.35)}
     <section class="block" id="route">
       <div class="r-head">
         <div class="sh"><span class="sh-ic" data-icon="pint"></span><h2>The route</h2></div>
-        <p class="lede">Marylebone station to the Blue Gate, all on foot, past the best lights in town. Tap a stop for the address, who's buying and directions.</p>
+        <p class="lede">Marylebone station to the Blue Gate, all on foot, every walk under 15 minutes. Tap a stop for the address, who's buying and directions.</p>
         <div class="row-ctl">
           <div class="seg" role="group" aria-label="Last pub">
             <button data-last="au" aria-pressed="true">The Audley</button>
@@ -359,14 +359,13 @@ const STATION=[51.5225,-0.1630],HPC=[51.5027,-0.1522];
 
 function buildPlan(last,late){
   const it=[
-    {t:'12:30',kind:'pub',pub:'va',note:'Meet here, first round'},
-    {t:'1:05',kind:'walk',title:'Walk 13 min along Marylebone Rd to Marylebone High St',short:'Walk to the High St'},
-    {t:'1:20',kind:'pub',pub:'mb'},
-    {t:'1:55',kind:'lights',title:"High Street lights, then St Christopher's Place",short:'High Street lights'},
-    {t:'2:05',kind:'pub',pub:'lf',note:'Licensed since 1777'},
-    {t:'2:40',kind:'lights',title:'Oxford Street lights',sub:'Harry Potter house banners this year on the traffic-free stretch. The 30ft tree outside John Lewis is 5 min east.',short:'Oxford Street lights'},
-    {t:'2:45',kind:'lights',title:'South Molton St, then the Bond Street Crown Jewels lights',sub:"Their final year. Brook St past Claridge's.",short:'Bond Street lights'},
-    {t:'2:55',kind:'pub',pub:'bm',note:late?'Leave by 4:10 at the latest':'The long stop. Food till 7 if anyone needs lining.'}
+    {t:'1:00',kind:'pub',pub:'va',note:'Meet here, first round'},
+    {t:'1:30',kind:'walk',title:'Walk 13 min along Marylebone Rd to Marylebone High St',short:'Walk to the High St'},
+    {t:'1:45',kind:'pub',pub:'mb'},
+    {t:'2:15',kind:'walk',title:'Walk 8 min down the High St to James St',short:'Walk to James St'},
+    {t:'2:25',kind:'pub',pub:'lf',note:'Licensed since 1777'},
+    {t:'2:55',kind:'walk',title:'Walk 5 min across Oxford St to Duke St',short:'Walk to Duke St'},
+    {t:'3:00',kind:'pub',pub:'bm',note:late?'Leave by 4:10 at the latest':'The long stop. Food till 7 if anyone needs lining.'}
   ];
   if(late){
     it.push({t:'4:10',kind:'walk',title:'Walk 20 min straight to the gate via Park Lane',short:'Walk to the gate'});
@@ -377,9 +376,9 @@ function buildPlan(last,late){
     it.push({t:'4:05',kind:'walk',title:'Walk 12 min down Hertford St to Hyde Park Corner',short:'Walk to Hyde Park Corner'});
     it.push({t:'4:20',kind:'gate'});
   }else{
-    it.push({t:'3:35',kind:'lights',title:'Grosvenor Square, Carlos Place, the Connaught, Mount Street',short:'Mount Street lights'});
+    it.push({t:'3:35',kind:'walk',title:'Walk 7 min down Duke St to Mount St',short:'Walk to Mount St'});
     it.push({t:'3:45',kind:'pub',pub:'au',note:'Out by 4:05'});
-    it.push({t:'4:05',kind:'walk',title:'Walk 15 min down South Audley St and Park Lane to Hyde Park Corner',short:'Walk to Hyde Park Corner'});
+    it.push({t:'4:05',kind:'walk',title:'Walk 15 min down South Audley St and Park Lane to Hyde Park Corner',sub:'Sunset is 3:53, so the Mayfair lights are on for this bit.',short:'Walk to Hyde Park Corner'});
     it.push({t:'4:20',kind:'gate'});
   }
   let n=0;
@@ -493,17 +492,10 @@ const STREETS=[
   {pts:[[51.5143,-0.1478],[51.5126,-0.1458]],w:1,faint:1}
 ];
 const PARK=[[51.5131,-0.1592],[51.5028,-0.1528],[51.5020,-0.1540],[51.5020,-0.1690],[51.5131,-0.1690]];
-const MAPLIGHTS=[
-  {ll:[51.5188,-0.1500],lab:'High St lights',dx:8,dy:4},
-  {ll:[51.5136,-0.1560],lab:'Oxford St lights',dx:-7,dy:-8},
-  {ll:[51.5148,-0.1468],lab:''},
-  {ll:[51.5153,-0.1436],lab:''},
-  {ll:[51.5130,-0.1456],lab:'Crown Jewels',dx:-3,dy:17},
-  {ll:[51.5111,-0.1514],lab:''}
-];
+const MAPLIGHTS=[];
 const LABEL_LEFT={lf:1,gate:1};
 function routePts(){
-  const w=[STATION,PUBS.va.ll,[51.5226,-0.1525],PUBS.mb.ll,[51.5172,-0.1505],PUBS.lf.ll,[51.5146,-0.1497],[51.5143,-0.1478],[51.5128,-0.1460],[51.5130,-0.1520],PUBS.bm.ll];
+  const w=[STATION,PUBS.va.ll,[51.5226,-0.1525],PUBS.mb.ll,[51.5172,-0.1505],PUBS.lf.ll,[51.5146,-0.1497],[51.5142,-0.1519],PUBS.bm.ll];
   if(S.late)return w.concat([[51.5122,-0.1548],[51.5090,-0.1566],[51.5045,-0.1537],HPC,GATE.ll]);
   if(S.last==='gr')return w.concat([[51.5114,-0.1518],[51.5104,-0.1500],[51.5094,-0.1480],PUBS.gr.ll,[51.5046,-0.1482],HPC,GATE.ll]);
   return w.concat([[51.5114,-0.1518],[51.5104,-0.1505],PUBS.au.ll,[51.5068,-0.1527],[51.5045,-0.1530],HPC,GATE.ll]);
@@ -634,12 +626,12 @@ let autoOpened=false;
 function renderLive(){
   const n=nowLondon(),first=plan[0],gate=plan[plan.length-1];
   let label='Countdown',main,sub;
-  if(n.daysTo>1){main=`${n.daysTo} days to go`;sub='Meet 12:30 Sun 20 Dec at The Victoria & Albert, Marylebone station'}
-  else if(n.daysTo===1){main='Tomorrow, 12:30';sub='The Victoria & Albert, Marylebone station'}
+  if(n.daysTo>1){main=`${n.daysTo} days to go`;sub='Meet 1pm Sun 20 Dec at The Victoria & Albert, Marylebone station'}
+  else if(n.daysTo===1){main='Tomorrow, 1pm';sub='The Victoria & Albert, Marylebone station'}
   else if(n.daysTo<0){label='Done';main='That was the crawl';sub='Same again next year?'}
   else{
     label='Live';const m=n.min;
-    if(m<first.min){main=`Meet in ${dur(first.min-m)}`;sub='The Victoria & Albert, Marylebone station, 12:30'}
+    if(m<first.min){main=`Meet in ${dur(first.min-m)}`;sub='The Victoria & Albert, Marylebone station, 1pm'}
     else if(m<gate.min){const c=plan[currentIndex(n)],nx=plan[c.i+1];main=`Now: ${c.kind==='pub'?c.name:c.short}`;sub=`Next: ${nx.short||nx.name} at ${nx.t}, in ${dur(nx.min-m)}`}
     else if(m<17*60){main='At the Blue Gate';sub='Get through by 5pm, when the entry slot closes'}
     else if(m<22*60){main='Bavarian Village';sub='Out by the 10pm close'}
