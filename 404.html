@@ -85,6 +85,12 @@ h1 .c{font-size:.74em;color:var(--cream)}
 .tr-board li small{font-size:10px;opacity:.8;text-align:right}
 .tr-board li.best b,.tr-board li.best span{color:#ffd36a}
 .tr-board li.gone{opacity:.35}
+.tr-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:9px}
+.tr-tabs button{min-height:36px;border-radius:7px;border:1px solid rgba(255,176,0,.3);font-family:var(--tiny);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,176,0,.7)}
+.tr-tabs button[aria-selected="true"]{background:#ffb000;border-color:#ffb000;color:#120c00}
+.tr-board li.chg{border-top-style:solid;color:#ffd36a}
+.tr-board li.chg b{font-size:11px}
+.tr-board li.chg span{white-space:normal}
 .tr-warn{margin-top:9px;padding:7px 9px;border-radius:7px;background:rgba(255,176,0,.1);border:1px solid rgba(255,176,0,.35);font-size:12.5px;line-height:1.35;color:#ffd36a}
 
 
@@ -297,13 +303,28 @@ footer a.u{color:var(--cream);border-bottom:1px solid rgba(244,239,226,.35)}
         <button id="t-late" aria-pressed="false">Running late<small>Gate 4:50</small></button>
       </div>
       <div class="train" id="train">
-        <div class="tr-h"><span>Beaconsfield · Sun 20 Dec</span><span>Plat 1</span></div>
-        <ol class="tr-board" id="tr-list">
-          <li data-d="663"><b>11:03</b><span>London Marylebone</span><small>arr 11:37</small></li>
-          <li data-d="699"><b>11:39</b><span>London Marylebone</span><small>arr 12:07</small></li>
-          <li data-d="723" class="best"><b>12:03</b><span>London Marylebone</span><small>arr 12:37</small></li>
-        </ol>
-        <p class="tr-warn">⚠ Check on the day in case of delays. Any of these gets you to the V&amp;A (it's in the station) for 1pm.</p>
+        <div class="tr-tabs" role="tablist" aria-label="Where you're coming from">
+          <button role="tab" data-from="bcf" aria-selected="true">Beaconsfield</button>
+          <button role="tab" data-from="mai" aria-selected="false">Maidenhead</button>
+        </div>
+        <div class="tr-pane" data-pane="bcf">
+          <div class="tr-h"><span>Beaconsfield · Sun 20 Dec</span><span>Plat 1</span></div>
+          <ol class="tr-board">
+            <li data-d="663"><b>11:03</b><span>London Marylebone</span><small>arr 11:37</small></li>
+            <li data-d="699"><b>11:39</b><span>London Marylebone</span><small>arr 12:07</small></li>
+            <li data-d="723" class="best"><b>12:03</b><span>London Marylebone</span><small>arr 12:37</small></li>
+          </ol>
+          <p class="tr-warn">⚠ Check on the day in case of delays. Straight through, no changes. The V&amp;A is in the station.</p>
+        </div>
+        <div class="tr-pane" data-pane="mai" hidden>
+          <div class="tr-h"><span>Maidenhead · Sun 20 Dec</span><span>Plat 4</span></div>
+          <ol class="tr-board">
+            <li data-d="645"><b>10:45</b><span>London Paddington</span><small>arr 11:10</small></li>
+            <li data-d="705" class="best"><b>11:45</b><span>London Paddington</span><small>arr 12:10</small></li>
+            <li class="chg"><b>then</b><span>Bakerloo line, 2 stops to Marylebone</span><small>~15 min</small></li>
+          </ol>
+          <p class="tr-warn">⚠ Check on the day in case of delays. Get the GWR train, not the Elizabeth line: there are engineering works that Sunday and it takes nearly an hour.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -644,7 +665,8 @@ $('groups').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b
 
 /* ================= 8. Live bar ================= */
 let autoOpened=false;
-function renderTrains(){const n=nowLondon();if(n.daysTo!==0)return;document.querySelectorAll('#tr-list li').forEach(li=>li.classList.toggle('gone',n.min>+li.dataset.d))}
+function renderTrains(){const n=nowLondon();if(n.daysTo!==0)return;document.querySelectorAll('.tr-board li[data-d]').forEach(li=>li.classList.toggle('gone',n.min>+li.dataset.d))}
+function setFrom(f){document.querySelectorAll('.tr-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.from===f?'true':'false'));document.querySelectorAll('.tr-pane').forEach(p=>p.hidden=p.dataset.pane!==f);store.set('vsc-from',f)}
 function renderLive(){
   const n=nowLondon(),first=plan[0],gate=plan[plan.length-1];
   let label='Countdown',main,sub;
@@ -901,7 +923,7 @@ function syncLit(){const open=new Set([...document.querySelectorAll('details.sto
 $('stops').addEventListener('toggle',syncLit,true);
 function renderAll(){renderSheet();renderPlan();renderMap();renderRounds();renderLive()}
 setPace();renderAll();sizeScene();strands();wake();
-renderTrains();setInterval(()=>{renderLive();renderRounds();markMe();renderTrains()},20000);
+document.querySelector('.tr-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFrom(b.dataset.from)});setFrom(store.get('vsc-from','bcf')==='mai'?'mai':'bcf');renderTrains();setInterval(()=>{renderLive();renderRounds();markMe();renderTrains()},20000);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{sizeScene();strands();if(calm)frame(4.2,0)},120)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderLive();wake()}});
 if('IntersectionObserver' in window){
