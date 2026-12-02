@@ -76,6 +76,21 @@ h1 .c{font-size:.74em;color:var(--cream)}
 .seg button small{display:block;font-weight:500;font-size:11.5px;opacity:.75}
 .seg button[aria-pressed="true"]{background:var(--cream);color:#10251a}
 .live .seg{margin-top:12px}
+.wx{margin-top:12px;padding:12px 12px 10px 14px;border-radius:14px;background:linear-gradient(#0d2233,#0a1a26);border:2px solid #1f3a52;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.wx-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--tiny);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#9cc7ea}
+.wx-top b{font-weight:400;color:#cfe6f8}
+.wx-sum{margin-top:6px;font-size:15px;font-weight:600;color:var(--cream);line-height:1.35}
+.wx-hours{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:52px;gap:5px;margin-top:9px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.wx-hours:empty{display:none}
+.wx-hours li{scroll-snap-align:start;display:grid;justify-items:center;gap:2px;padding:7px 2px 6px;border-radius:9px;background:rgba(156,199,234,.08);border:1px solid rgba(156,199,234,.16);font-size:11px;color:#9cc7ea}
+.wx-hours li.dark{background:rgba(4,10,20,.55)}
+.wx-hours li.key{border-color:var(--gold)}
+.wx-hours li i{font-style:normal;font-size:19px;line-height:1.1}
+.wx-hours li b{font-size:15px;color:var(--cream);font-variant-numeric:tabular-nums}
+.wx-hours li .r{color:#7fd0ff;font-weight:600}
+.wx-hours li .r.lo{color:rgba(156,199,234,.5);font-weight:400}
+.wx-tip{margin-top:4px;font-size:13px;color:#cfe6f8;line-height:1.4}
+.wx-tip:empty{display:none}
 .train{margin-top:12px;padding:10px 12px 12px;border-radius:10px;background:#050505;border:2px solid #2a2a2a;box-shadow:inset 0 0 0 1px #000}
 .tr-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-family:var(--tiny);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#ffb000;opacity:.85}
 .tr-board{list-style:none;margin-top:8px;font-family:var(--tiny);color:#ffb000;text-shadow:0 0 6px rgba(255,176,0,.45)}
@@ -356,6 +371,12 @@ footer a.u{color:var(--cream);border-bottom:1px solid rgba(244,239,226,.35)}
         </div>
       </div>
     </div>
+    <section class="wx" id="wx" aria-label="Weather for Sunday 20 December">
+      <div class="wx-top"><b>Weather · Sun 20 Dec</b><span id="wx-upd">1pm to midnight</span></div>
+      <p class="wx-sum" id="wx-sum">Loading the forecast…</p>
+      <ol class="wx-hours" id="wx-hours"></ol>
+      <p class="wx-tip" id="wx-tip"></p>
+    </section>
   </div>
 
   <div class="strand" aria-hidden="true"></div>
@@ -952,6 +973,34 @@ function syncLit(){const open=new Set([...document.querySelectorAll('details.sto
 $('stops').addEventListener('toggle',syncLit,true);
 function renderAll(){renderSheet();renderPlan();renderMap();renderRounds();renderLive()}
 setPace();renderAll();sizeScene();strands();wake();
+/* ================= Weather (Open-Meteo, no key) ================= */
+const WX_URL='https://api.open-meteo.com/v1/forecast?latitude=51.512&longitude=-0.155&hourly=temperature_2m,apparent_temperature,precipitation_probability,weather_code,wind_speed_10m&timezone=Europe%2FLondon&wind_speed_unit=mph&start_date=2026-12-20&end_date=2026-12-21';
+const KEYH={13:'Meet',16:'Gate',23:''};
+function wxIcon(c,dark){if(c===0)return dark?'🌙':'☀️';if(c<=2)return dark?'☁️':'⛅';if(c===3)return '☁️';if(c===45||c===48)return '🌫️';if(c>=51&&c<=57)return '🌦️';if((c>=61&&c<=67)||(c>=80&&c<=82))return '🌧️';if((c>=71&&c<=77)||c===85||c===86)return '🌨️';if(c>=95)return '⛈️';return '☁️'}
+function wxWord(c){if(c<=1)return 'clear';if(c<=3)return 'cloudy';if(c<=48)return 'foggy';if(c<=57)return 'drizzly';if(c<=67||(c>=80&&c<=82))return 'rainy';if(c<=77||c===85||c===86)return 'snowy';return 'stormy'}
+function wxFallback(msg){$('wx-sum').textContent=msg;$('wx-hours').innerHTML='';$('wx-tip').textContent='Normal for London on 20 Dec: about 8°C at 1pm, 4 to 5°C by midnight, dark by 4pm. Wear a proper coat, you\'re outside in Hyde Park after dark.'}
+async function loadWx(){
+  const n=nowLondon();
+  if(n.daysTo>15){wxFallback(`Forecast appears here from 5 Dec, when the 20th comes into range (${n.daysTo} days to go).`);return}
+  if(n.daysTo<0){$('wx').hidden=true;return}
+  try{
+    const ctl=new AbortController();setTimeout(()=>ctl.abort(),9000);
+    const r=await fetch(WX_URL,{signal:ctl.signal});const d=await r.json();
+    if(!r.ok||!d.hourly)throw new Error(d.reason||'no data');
+    const H=d.hourly,rows=[];
+    H.time.forEach((t,i)=>{const day=t.slice(8,10),h=+t.slice(11,13);if((day==='20'&&h>=13)||(day==='21'&&h===0))rows.push({h:day==='21'?24:h,t:Math.round(H.temperature_2m[i]),f:Math.round(H.apparent_temperature[i]),p:H.precipitation_probability[i]??0,c:H.weather_code[i],w:Math.round(H.wind_speed_10m[i])})});
+    if(!rows.length)throw new Error('empty');
+    const hi=Math.max(...rows.map(x=>x.t)),lo=Math.min(...rows.map(x=>x.t)),feel=Math.min(...rows.map(x=>x.f)),wet=rows.reduce((a,x)=>x.p>a.p?x:a,rows[0]),wind=Math.max(...rows.map(x=>x.w));
+    const lab=h=>h===24?'12am':h===12?'12pm':h>12?`${h-12}pm`:`${h}am`;
+    const mostly=wxWord(rows.map(x=>x.c).sort((a,b)=>rows.filter(x=>x.c===b).length-rows.filter(x=>x.c===a).length)[0]);
+    $('wx-sum').textContent=`${hi}° at best, down to ${lo}° by midnight (feels like ${feel}°). Mostly ${mostly}, ${wet.p>=20?`rain most likely around ${lab(wet.h)} (${wet.p}%)`:'low chance of rain'}.`;
+    $('wx-hours').innerHTML=rows.map(x=>`<li class="${x.h>=16?'dark':''}${x.h===13||x.h===16?' key':''}"><span>${x.h===13?'Meet':x.h===16?'Gate':lab(x.h)}</span><i aria-hidden="true">${wxIcon(x.c,x.h>=16)}</i><b>${x.t}°</b><span class="r${x.p<20?' lo':''}">${x.p}%</span></li>`).join('');
+    const tips=[];if(wet.p>=40)tips.push('bring a hood or a brolly');if(feel<=3)tips.push('hat and gloves for Hyde Park after dark');if(wind>=20)tips.push(`it's windy (${wind} mph), so leave the brolly`);if(!tips.length)tips.push('a proper coat will do');
+    $('wx-tip').textContent='Prep: '+tips.join(', ')+'. Check again that morning, forecasts this far out change.';
+    $('wx-upd').textContent='Updated '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+  }catch(e){wxFallback('Couldn\'t load the forecast just now. Pull down to refresh.')}
+}
+loadWx();setInterval(loadWx,30*60*1000);
 document.querySelector('.tr-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setFrom(b.dataset.from)});setFrom(store.get('vsc-from','bcf')==='mai'?'mai':'bcf');renderTrains();setInterval(()=>{renderLive();renderRounds();markMe();renderTrains()},20000);
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{sizeScene();strands();if(calm)frame(4.2,0)},120)});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){renderLive();wake()}});
